@@ -37,14 +37,13 @@ Shortcuts-through-mediapipe/
 │   └── utils.py             # Shared helpers for camera, detector, frame prep, and paths
 ├── requirements.txt         # Python dependencies
 └── README.md
-
+'''
 ## Installation & Usage (v1.0.0)
 
 ### 1. Clone the Repository
 ```bash
 git clone [https://github.com/](https://github.com/)<your-username>/Shortcuts-through-mediapipe.git
 cd Shortcuts-through-mediapipe
-```
 
 ### 2. Install Dependencies
 ```bash
