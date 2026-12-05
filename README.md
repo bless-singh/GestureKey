@@ -37,7 +37,7 @@ Shortcuts-through-mediapipe/
 │   └── utils.py             # Shared helpers for camera, detector, frame prep, and paths
 ├── requirements.txt         # Python dependencies
 └── README.md
-'''
+```
 ## Installation & Usage (v1.0.0)
 
 ### 1. Clone the Repository
