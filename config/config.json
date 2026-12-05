@@ -1,4 +1,6 @@
 {
+  "_warning": "Do not add // comments or trailing commas. Keep gesture names unchanged and set unused gestures to null.",
+  "cooldown_seconds": 0.8,
   "cooldown_seconds": 1.5,
   "camera": 0,
   "shortcuts": {
