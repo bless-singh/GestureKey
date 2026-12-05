@@ -1,3 +1,5 @@
+'''Manually maps and names different hand symbols '''
+
 import math
 
 

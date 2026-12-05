@@ -8,18 +8,41 @@ import json
 from pathlib import Path
 import os
 from PIL import Image, ImageDraw
+import subprocess
+import sys
 
-current_dir=Path.cwd()
+'''miscellaneous functions 
+    create_tray_image() makes the green dot icon in your system tray
+    open_file_in_editor() allows you to dynamically change the json file. It also adds support for macOS
+    get_file_mtime() to dynamically change the json we need to know when relative to the start the change occured, so this keeps a log of time
+    Rest of the functions are self explanatory and related to mediapipe'''
+
+def getpath():
+    if getattr(sys, "frozen", False):
+        return Path(sys.executable).resolve().parent
+    return Path(__file__).resolve().parent.parent
 
 def import_json():
-    with open(current_dir/'config'/'config.json', "r", encoding="utf-8") as file:
+    with open(getpath()/'config'/'config.json', "r", encoding="utf-8") as file:
         return json.load(file)
+
+def create_tray_image():
+    image = Image.new("RGB", (64, 64), (30, 30, 30))
+    draw = ImageDraw.Draw(image)
+    draw.ellipse((14, 14, 50, 50), fill=(88, 205, 54))
+    return image
+
+def open_file_in_editor(file_path):
+    target = str(file_path)
+    if sys.platform == "win32":
+        os.startfile(target)
+    elif sys.platform == "darwin":
+        subprocess.run(["open", target], check=False)
+    else:
+        subprocess.run(["xdg-open", target], check=False)
 
 def get_file_mtime(file_path):
     return file_path.stat().st_mtime
-
-def getpath():
-    return current_dir
 
 def init_detector(model_path):
     base_options = python.BaseOptions(model_asset_path=str(model_path))
@@ -32,13 +55,11 @@ def init_detector(model_path):
     )
     return vision.HandLandmarker.create_from_options(options)
 
-
 def init_camera(camera_index=0, width=640, height=480):
     capture = cv.VideoCapture(camera_index)
     capture.set(cv.CAP_PROP_FRAME_WIDTH, width)
     capture.set(cv.CAP_PROP_FRAME_HEIGHT, height)
     return capture
-
 
 def prepare_frame(frame):
     flipped = cv.flip(frame, 1)
@@ -46,7 +67,6 @@ def prepare_frame(frame):
     mp_image = mp.Image(image_format=mp.ImageFormat.SRGB, data=rgb)
     timestamp_ms = int(time.monotonic() * 1000)
     return flipped,rgb, mp_image, timestamp_ms
-
 
 def draw_debug_overlay(frame, landmarks, gesture_name):
     if landmarks:
@@ -59,12 +79,3 @@ def draw_debug_overlay(frame, landmarks, gesture_name):
     label = gesture_name if gesture_name else "None"
     cv.putText(frame, f"Gesture: {label}", (15, 40), cv.FONT_HERSHEY_SIMPLEX, 1, (0, 255, 0), 2)    
 
-def create_tray_image():
-    image = Image.new("RGB", (64, 64), (30, 30, 30))
-    draw = ImageDraw.Draw(image)
-    draw.ellipse((14, 14, 50, 50), fill=(88, 205, 54))
-    return image
-
-
-def open_file_in_editor(file_path):
-    os.startfile(str(file_path))

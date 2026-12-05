@@ -1,8 +1,4 @@
 import cv2 as cv
-import mediapipe as mp
-import numpy as np
-from mediapipe.tasks import python
-from mediapipe.tasks.python import vision
 
 from gestures import classify_gesture
 from actions import trigger_action
@@ -20,7 +16,7 @@ state = {
 
 grab_json=import_json()
 
-def vision_loop():
+def vision_loop(): # main loop for mediapipe
     detector = init_detector(getpath()/'config'/'hand_landmarker.task')
     capture = init_camera(grab_json['camera'])
     preview_open=False
@@ -65,7 +61,7 @@ def vision_loop():
     cv.destroyAllWindows()
     detector.close()
 
-def run_tray_loop():
+def run_tray_loop(): #main loop for the system tray
     def toggle_preview(icon, item):
         state["show_preview"] = not state["show_preview"]
 
@@ -89,9 +85,11 @@ def run_tray_loop():
     icon = pystray.Icon("GestureShortcuts", create_tray_image(), "Hand Gesture Shortcuts", menu)
     icon.run()
 
-
 if __name__ == "__main__":
     worker = threading.Thread(target=vision_loop, daemon=True)
     worker.start()
     run_tray_loop()
 
+'''We have to use threading to run 2 infinite loops simultaneously. From what i understand when we do
+    worker.start it starts vision_loop as a process visible in taskmanager. Then we run the system tray in the main thread
+    (for some reason windows requires it to be in the main thread)'''

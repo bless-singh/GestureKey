@@ -19,6 +19,7 @@ KEY_MAP = {
     "esc": Key.esc,
     "escape": Key.esc,
     "backspace": Key.backspace,
+    "back":Key.backspace,
     "delete": Key.delete,
     "up": Key.up,
     "down": Key.down,
@@ -42,14 +43,14 @@ config_path=getpath()/'config'/'config.json'
 last_trigger_time = 0.0
 last_config_mtime=get_file_mtime(config_path)
 
-def reload_config_if_changed():
+def reload_config_if_changed():  # dynamically reload the config json so you dont have to restart the app if you change a key bind
     global config_data, last_config_mtime
     current_mtime = get_file_mtime(config_path)
     if current_mtime != last_config_mtime:
         config_data = import_json()
         last_config_mtime = current_mtime
 
-def resolve_key(key_name):
+def resolve_key(key_name):  # converts eg: ctrl to key.ctrl so pyinput can read it
     lower = key_name.lower()
     if lower in KEY_MAP:
         return KEY_MAP[lower]
@@ -78,7 +79,6 @@ def run_binding(binding):
 
     elif action == "scroll":
         mouse.scroll(0, binding.get("dy", 0))
-
 
 def trigger_action(gesture_name):
     global last_trigger_time
