@@ -1,0 +1,19 @@
+{
+  "camera": 0,
+  "hide_window": true,
+  "cooldown_seconds": 0.7,
+  "gestures": {
+    "fist": {
+      "action": "hotkey",
+      "keys": ["ctrl", "c"]
+    },
+    "open_palm": {
+      "action": "hotkey",
+      "keys": ["ctrl", "v"]
+    },
+    "peace_sign": {
+      "action": "mouse_click",
+      "keys": ["left"]
+    }
+  }
+}
