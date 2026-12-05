@@ -1,19 +1,18 @@
 {
+  "cooldown_seconds": 2,
+  "show_camera":1,
   "camera": 0,
-  "hide_window": true,
-  "cooldown_seconds": 0.7,
-  "gestures": {
-    "fist": {
-      "action": "hotkey",
-      "keys": ["ctrl", "c"]
-    },
-    "open_palm": {
-      "action": "hotkey",
-      "keys": ["ctrl", "v"]
-    },
-    "peace_sign": {
-      "action": "mouse_click",
-      "keys": ["left"]
-    }
+  "shortcuts": {
+    "peace": { "action": "hotkey", "keys": ["alt", "tab"] },
+    "fist": { "action": "hotkey", "keys": ["win", "d"] },
+    "open_palm": { "action": "key", "key": "space" },
+    "pinch_index": { "action": "click", "button": "left" },
+    "pinch_middle": { "action": "click", "button": "right" },
+    "thumbs_up": { "action": "scroll", "dy": 3 },
+    "thumbs_down": { "action": "scroll", "dy": -3 },
+    "rock_on": { "action": "hotkey", "keys": ["alt", "tab"] },
+    "shaka": { "action": "key", "key": "volume_mute" },
+    "spock": { "action": "hotkey", "keys": ["ctrl", "shift", "t"] },
+    "rabbit": { "action": "key", "key": "escape" }
   }
 }
