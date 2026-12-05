@@ -44,7 +44,7 @@ Shortcuts-through-mediapipe/
 ```bash
 git clone [https://github.com/](https://github.com/)<your-username>/Shortcuts-through-mediapipe.git
 cd Shortcuts-through-mediapipe
-
+```
 ### 2. Install Dependencies
 ```bash
 pip install -r requirements.txt
