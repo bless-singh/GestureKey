@@ -1,18 +1,28 @@
 {
-  "cooldown_seconds": 2,
-  "show_camera":1,
+  "cooldown_seconds": 1.5,
   "camera": 0,
   "shortcuts": {
-    "peace": { "action": "hotkey", "keys": ["alt", "tab"] },
+    "peace": { "action": "hotkey", "keys": ["ctrl", "tab"] },
     "fist": { "action": "hotkey", "keys": ["win", "d"] },
     "open_palm": { "action": "key", "key": "space" },
     "pinch_index": { "action": "click", "button": "left" },
     "pinch_middle": { "action": "click", "button": "right" },
-    "thumbs_up": { "action": "scroll", "dy": 3 },
-    "thumbs_down": { "action": "scroll", "dy": -3 },
-    "rock_on": { "action": "hotkey", "keys": ["alt", "tab"] },
-    "shaka": { "action": "key", "key": "volume_mute" },
-    "spock": { "action": "hotkey", "keys": ["ctrl", "shift", "t"] },
-    "rabbit": { "action": "key", "key": "escape" }
+    "thumbs_up": { "action": "scroll", "dy": 2 },
+    "thumbs_down": { "action": "scroll", "dy": -2 },
+
+    "index_point": null,
+    "pinky_up": null,
+    "three_fingers": null,
+    "four_fingers": null,
+    "three_with_thumb": null,
+    "four_with_thumb": null,
+    "rock_on": null,
+    "spiderman": null,
+    "call": null,
+    "l_shape": null,
+    "spock": null,
+    "ok_sign": null,
+    "pinch_ring": null,
+    "pinch_pinky": null
   }
 }

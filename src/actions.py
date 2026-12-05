@@ -86,7 +86,8 @@ def trigger_action(gesture_name):
     reload_config_if_changed()
 
     shortcuts = config_data.get("shortcuts", {})
-    if gesture_name not in shortcuts:
+    binding = shortcuts.get(gesture_name)
+    if not binding:
         return
 
     now = time.monotonic()
@@ -94,5 +95,5 @@ def trigger_action(gesture_name):
     if (now - last_trigger_time) < cooldown:
         return
 
-    run_binding(shortcuts[gesture_name])
+    run_binding(binding)
     last_trigger_time = now
