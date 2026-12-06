@@ -19,6 +19,8 @@ import sys
 
 def getpath():
     if getattr(sys, "frozen", False):
+        if sys.platform == "darwin":
+            return Path(sys.executable).resolve().parents[3]
         return Path(sys.executable).resolve().parent
     return Path(__file__).resolve().parent.parent
 
