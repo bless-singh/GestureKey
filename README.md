@@ -26,7 +26,7 @@ An invisible, real-time hand gesture automation engine built with MediaPipe, Ope
 | (pystray Main Thd) |     | (Pause / Preview / Q) |     | (pynput + HotReload)|
 +--------------------+     +-----------------------+     +---------------------+
 
-Gesture/
+GestureKey/
 ├── config/
 │   ├── config.json 
 │   ├── hand_landmarker.task     # Pre-trained MediaPipe hand landmark model        
@@ -42,7 +42,7 @@ Gesture/
 
 ### 1. Clone the Repository
 ```bash
-git clone [https://github.com/](https://github.com/)<your-username>/GestureKey.git
+git clone [https://github.com/](https://github.com/)bless-singh/GestureKey.git
 cd GestureKey
 ```
 ### 2. Install Dependencies
