@@ -12,6 +12,7 @@ state = {
     "running": True,
     "paused": False,
     "show_preview": False,
+    "preview_frame": None,
 }
 
 grab_json=import_json()
@@ -19,14 +20,11 @@ grab_json=import_json()
 def vision_loop(): # main loop for mediapipe
     detector = init_detector(getpath()/'config'/'hand_landmarker.task')
     capture = init_camera(grab_json['camera'])
-    preview_open=False
 
     while state['running']:
 
-        if state['paused']:
-            if preview_open:
-                cv.destroyAllWindows()
-                preview_open = False
+        if state["paused"]:
+            state["preview_frame"] = None
             time.sleep(0.1)
             continue
 
@@ -50,26 +48,26 @@ def vision_loop(): # main loop for mediapipe
 
         if state["show_preview"]:
             draw_debug_overlay(frame, landmarks, gesture_name)
-            cv.imshow("Gesture Calibration", frame)
-            cv.waitKey(1)
-            preview_open = True
-        elif preview_open:
-            cv.destroyAllWindows()
-            preview_open = False
+            state["preview_frame"] = frame.copy()
+        else:
+            state["preview_frame"] = None
 
     capture.release()
-    cv.destroyAllWindows()
     detector.close()
 
-def run_tray_loop(): #main loop for the system tray
+def run_tray_loop():
     def toggle_preview(icon, item):
         state["show_preview"] = not state["show_preview"]
+        if not state["show_preview"]:
+            state["preview_frame"] = None
 
     def toggle_pause(icon, item):
         state["paused"] = not state["paused"]
+        if state["paused"]:
+            state["preview_frame"] = None
 
     def edit_shortcuts(icon, item):
-        open_file_in_editor(getpath()/'config'/'config.json')
+        open_file_in_editor(getpath() / "config" / "config.json")
 
     def quit_app(icon, item):
         state["running"] = False
@@ -83,7 +81,27 @@ def run_tray_loop(): #main loop for the system tray
     )
 
     icon = pystray.Icon("GestureShortcuts", create_tray_image(), "Hand Gesture Shortcuts", menu)
-    icon.run()
+    icon.run_detached()
+
+    preview_open = False
+    while state["running"]:
+        frame = state["preview_frame"]
+        if state["show_preview"] and frame is not None:
+            cv.imshow("Gesture Calibration", frame)
+            cv.waitKey(1)
+            if preview_open and cv.getWindowProperty("Gesture Calibration", cv.WND_PROP_VISIBLE) < 1:
+                state["show_preview"] = False
+                state["preview_frame"] = None
+            else:
+                preview_open = True
+        elif preview_open:
+            cv.destroyAllWindows()
+            cv.waitKey(1)
+            preview_open = False
+        time.sleep(0.015)
+          
+    if preview_open:
+        cv.destroyAllWindows()
 
 if __name__ == "__main__":
     worker = threading.Thread(target=vision_loop, daemon=True)

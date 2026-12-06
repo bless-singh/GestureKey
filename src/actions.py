@@ -13,6 +13,8 @@ KEY_MAP = {
     "shift": Key.shift,
     "alt": Key.alt,
     "win": Key.cmd,
+    "cmd": Key.cmd,
+    "command": Key.cmd,
     "space": Key.space,
     "enter": Key.enter,
     "tab": Key.tab,
