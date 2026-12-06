@@ -3,3 +3,4 @@ opencv_contrib_python==5.1.0.95
 opencv_python==5.1.0.95
 Pillow==13.0.0
 pynput==1.8.2
+pystray
