@@ -62,6 +62,10 @@ pip install -r requirements.txt
   ```
   *(On macOS, grant **Camera** and **Accessibility** permissions to your terminal/Python runtime under **System Settings → Privacy & Security** when prompted.)*
 
+## v1.1.0
+### Windows (No console)
+* Extract the zip folder and run the exe
+
 ### Important
 After running it initially, first go into your system tray(read below) and click Show Camera Preview. Then check every single hand gesture and how to consistently get it to detect (with the ones not involving the thumb, it is a good idea to have it tucked beside your palm). Also disable the gestures that are interfering with ones that you like; for example, when going from 'thumbs up' to 'thumbs down', 'fist' might be detected and run unwanted commands. So keep all of this in mind when you set up your personalized config.json. Also, you can change how long after a new gesture is detected by changing it in config.json. 
 The 'camera' in config.json is the webcam number; by default, it is 0 and can be changed to 1 or 2 if multiple webcams are attached.
