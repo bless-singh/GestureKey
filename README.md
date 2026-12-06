@@ -26,7 +26,7 @@ An invisible, real-time hand gesture automation engine built with MediaPipe, Ope
 | (pystray Main Thd) |     | (Pause / Preview / Q) |     | (pynput + HotReload)|
 +--------------------+     +-----------------------+     +---------------------+
 
-Shortcuts-through-mediapipe/
+Gesture/
 ├── config/
 │   ├── config.json 
 │   ├── hand_landmarker.task     # Pre-trained MediaPipe hand landmark model        
@@ -42,14 +42,14 @@ Shortcuts-through-mediapipe/
 
 ### 1. Clone the Repository
 ```bash
-git clone [https://github.com/](https://github.com/)<your-username>/Shortcuts-through-mediapipe.git
-cd Shortcuts-through-mediapipe
+git clone [https://github.com/](https://github.com/)<your-username>/GestureKey.git
+cd GestureKey
 ```
 ### 2. Install Dependencies
 ```bash
 pip install -r requirements.txt
 ```
-*(Ensure `hand_landmarker.task` is placed in the root `Shortcuts-through-mediapipe/` directory if it is excluded from Git tracking.)*
+*(Ensure `hand_landmarker.task` is placed in the root `GestureKey/` directory if it is excluded from Git tracking.)*
 
 ### 3. Run the Application
 * **Windows (Silent / No Console):** Double-click `src/main.pyw` or run:
