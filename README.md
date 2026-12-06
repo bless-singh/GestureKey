@@ -42,7 +42,7 @@ GestureKey/
 
 ### 1. Clone the Repository
 ```bash
-git clone [https://github.com/](https://github.com/)bless-singh/GestureKey.git
+git clone https://github.com/bless-singh/GestureKey.git
 cd GestureKey
 ```
 ### 2. Install Dependencies
